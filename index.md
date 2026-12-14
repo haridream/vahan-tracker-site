@@ -18,7 +18,7 @@ Vahan Tracker एक Chrome extension है जो यह काम एक-ए�
 
 ## 1. Extension लगाना (हर कंप्यूटर पर एक बार)
 
-1. अपनी टीम के admin से **`vahan-tracker-….zip`** लें और उसे unzip करें। एक फ़ोल्डर बनेगा, जैसे `vahan-tracker-0.4.2`।
+1. अपनी टीम के admin से **`vahan-tracker-….zip`** लें और उसे unzip करें। एक फ़ोल्डर बनेगा, जैसे `vahan-tracker-0.5.0`।
 2. Chrome में address bar में `chrome://extensions` खोलें।
 3. ऊपर दाईं ओर **Developer mode** चालू करें।
 4. **Load unpacked** दबाएँ और वही फ़ोल्डर चुनें।
@@ -39,7 +39,9 @@ Vahan Tracker एक Chrome extension है जो यह काम एक-ए�
 - Chrome में कई Google accounts हों तो extension वह account लेता है जिससे Chrome profile में **sync** चालू है। गलत account जुड़ जाए तो side panel में ⚙ → **Google से अलग करें** दबाएँ, या सही Gmail वाले Chrome profile में extension लगाएँ।
 - "Checked By" में आपका Gmail अपने आप लिखा जाता है, नाम टाइप नहीं करना पड़ता।
 
-**Sheet नहीं है?** Side panel में **＋ नई Sheet बनाएँ** दबाएँ। आपकी Google Drive में तैयार Sheet बनेगी। उसे टीम के साथ Share करें; बाकी लोग उसका link डालकर जुड़ें।
+**Sheet नहीं है?** Side panel में **＋ नई Sheet बनाएँ** दबाएँ। आपकी Google Drive में तैयार Sheet बनेगी — टीम की Excel वाले सारे columns (Name, Veh Number, Lendor, Product, RTO, Status, Remarks …) और उनके बाद extension के columns, dropdown और तारीख के format के साथ। उसे टीम के साथ Share करें; बाकी लोग उसका link डालकर जुड़ें।
+
+**पुरानी Sheet से जोड़ा?** जो columns नहीं हैं, extension उन्हें आख़िर में जोड़ देता है; आपके columns और data नहीं बदलते। Excel वाले नाम भी पहचाने जाते हैं: **Veh Number** = गाड़ी नंबर, **Name** = ग्राहक, **Lendor** = नया बैंक, **Product** = केस का प्रकार।
 
 ## 3. रोज़ का इस्तेमाल
 
@@ -55,25 +57,32 @@ Vahan Tracker एक Chrome extension है जो यह काम एक-ए�
 
 ## 4. Sheet में क्या लिखा जाता है
 
-| Column | मतलब |
+हर काम (HPT, TO, HPA) के लिए **चार अलग columns** भरते हैं, ताकि आप Sheet में **filter** लगा सकें — जैसे "HPT = Pending" वाले सारे केस, या किसी तारीख के बाद Done हुए केस।
+
+| Column | क्या लिखा जाता है |
 |---|---|
-| **HPT / TO / HPA** | हर काम की सबसे नई application का हाल, छोटे में (नीचे देखें) |
-| **Vahan Result** | वही तीनों बातें application number के साथ, और RC की जानकारी |
+| **HPT** | एक शब्द: `Done`, `Pending`, `Rejected` या `Not filed` |
+| **HPT Date** | असली तारीख: Done हो तो approve होने की, नहीं तो application की तारीख |
+| **HPT Remark** | कहाँ अटका है, कौन-सा दफ़्तर, Vahan की remark — जैसे `at verification · SDM Lopoke · Form 29 not signed` |
+| **HPT Appl No** | Vahan की सबसे नई HPT application का नंबर |
+| **TO, TO Date, TO Remark, TO Appl No** | यही, ownership transfer के लिए |
+| **HPA, HPA Date, HPA Remark, HPA Appl No** | यही, नए बैंक की HP के लिए |
+| **RC** | `Posted` (नई RC डाक से भेजी गई) या `Printed` (बनी, अभी भेजी नहीं) |
+| **RC Date** | RC भेजने / छपने की तारीख |
+| **Post No** | India Post का tracking नंबर — इससे नई RC की delivery देख सकते हैं |
+| **RTO** | खाली हो तो Vahan से दफ़्तर का नाम भर दिया जाता है; आपका लिखा कभी नहीं बदलता |
+| **Vahan Result** | सारी बातें एक जगह, application numbers के साथ |
 | **Last Checked** | कब चेक हुआ |
 | **Checked By** | किसके Gmail से चेक हुआ |
 | **Checking Now** | अभी कौन चेक कर रहा है (extension खुद भरता और हटाता है) |
 | **Vahan History** tab | हर check का पूरा रिकॉर्ड |
 
-HPT / TO / HPA में ये लिखा मिलेगा:
+Remark में ये बातें भी मिल सकती हैं:
 
-| लिखा है | मतलब |
+| Remark में | मतलब |
 |---|---|
-| `Done 21-Sep-2026` | उस दिन approve हो गया |
-| `Pending – at verification (applied 03-Dec-2026)` | अभी अटका है; कहाँ अटका है और कब apply हुआ था |
-| `Rejected – …` | Vahan ने reject किया |
-| `Not filed` | Vahan पर ऐसी कोई application नहीं है |
-| `Not filed yet (last one 12-Mar-2022 = old loan)` | HPA मिली, पर वह सबसे नई HPT/TO से पुरानी है, यानी पुराने loan की। नए बैंक की HPA अभी नहीं चढ़ी |
-| `Filed (applied …), status not read` | application है, पर Vahan ने details समय पर नहीं दिखाईं। केस दोबारा चेक करें |
+| `last one 12-Mar-2022 = old loan` | (HPA = `Not filed`) HPA मिली, पर वह सबसे नई HPT/TO से पुरानी है, यानी पुराने loan की। नए बैंक की HPA अभी नहीं चढ़ी |
+| `… · last check kept` | इस बार Vahan ने सब कुछ नहीं दिखाया (पेज या details समय पर नहीं खुले)। इसलिए पिछली बार का status, तारीख और Appl No वैसे ही रखे गए — कोई `Done` गलती से `Pending` नहीं बनता। केस बाद में दोबारा चेक करें |
 
 **Vahan Result** का नमूना:
 
@@ -84,19 +93,19 @@ HPA: Done 07-Dec-2026 · PB261206V7214104
 RC: printed 09-Dec-2026 · posted 11-Dec-2026, post no. TA301426155IN · PB261206V7214104
 ```
 
-`post no.` India Post का tracking नंबर है — इससे नई RC की delivery देख सकते हैं।
-
 Fees, अफ़सरों के नाम और पुरानी applications जानबूझकर नहीं लिखी जातीं।
+
+**सिर्फ़ गाड़ी नंबर से Vahan पर क्या नहीं मिलता:** मालिक का नाम, मोबाइल, dealer, lender, loan की रकम या गाड़ी का model। Vahan यह सब सिर्फ़ chassis और engine नंबर के साथ दिखाता है, इसलिए ये columns टीम ही भरती है।
 
 ## 5. आप Sheet में क्या भरें
 
 | Column | क्या करें |
 |---|---|
-| **Registration No** | गाड़ी नंबर। spaces या hyphen चलेंगे (`PB 08-EU 0689`) |
+| **Veh Number** (या Registration No) | गाड़ी नंबर — **बस यही ज़रूरी है**। spaces या hyphen चलेंगे (`PB 08-EU 0689`) |
 | **Application No** | हो तो भरें; तब Vahan पर इसी से खोज होगी |
-| **Case Type** | `BT` या `Purchase` |
-| **Status** | केस पूरा होने पर `Closed` लिखें। उसके बाद वह केस चेक नहीं होगा |
-| **Case ID** | अपने आप भरता है — **इसे न बदलें** |
+| **Product** (या Case Type) | dropdown से: `Used Car Purchase`, `Used Car Refinance`, `Commercial`, `Multiplier` |
+| **Status** | आपकी टीम का अपना column — extension इसे कभी नहीं बदलता। केस पूरा होने पर `Closed` लिखें; उसके बाद वह केस चेक नहीं होगा |
+| **Case ID** | अपने आप भरता है — **इसे न बदलें**, और row copy करें तो Case ID मिटा दें |
 
 Sheet को sort करना, rows ऊपर-नीचे करना या नई rows जोड़ना सुरक्षित है।
 
@@ -111,6 +120,7 @@ Sheet को sort करना, rows ऊपर-नीचे करना या 
 | "इस Google account को Sheet में edit का access नहीं है" | Sheet के मालिक से अपने Gmail के लिए **Editor** access माँगें |
 | "किसी भी tab की पहली row में Registration No नहीं मिला" | केसों वाले tab की पहली row में column के नाम हों |
 | "Sheet की row का गाड़ी नंबर बदल गया है" | जाँच के बीच किसी ने row का नंबर बदला। नतीजा गलत गाड़ी पर न जाए, इसलिए सेव रोका गया — केस दोबारा चलाएँ |
+| "यह केस Sheet में 2 rows में है" | किसी ने row copy की और Case ID भी साथ copy हो गया। एक row हटाएँ (या उसका Case ID मिटाएँ), फिर केस दोबारा चलाएँ |
 | Vahan का home page खुल गया | कुछ न करें; extension खुद वापस status पेज पर ले जाता है। न हो तो side panel में **▶ जारी रखें** दबाएँ |
 | "फ़ॉर्म नहीं भर पाए" | Vahan ने अपना पेज बदला है — admin को बताएँ |
 
